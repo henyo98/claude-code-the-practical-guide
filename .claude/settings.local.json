@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": ["mcp__context7__query-docs", "Bash(bun run:*)", "Bash(find:*)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && bun run format 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
